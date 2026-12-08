@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى زهراء ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #fff0f5;
+  color: #571b36;
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: linear-gradient(140deg,#3b102b,#7d244d,#d95e88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: 1.2s;
+}
+
+.intro-content {
+  padding: 25px;
+  color: white;
+  animation: enter 1.5s ease;
+}
+
+.intro-content h1 {
+  font-family: 'Amiri',serif;
+  font-size: clamp(48px,10vw,85px);
+  color: #ffd6e3;
+  text-shadow: 0 0 35px #ff8db5;
+}
+
+.intro-content p {
+  font-size: 16px;
+  margin: 15px 0 30px;
+  color: #ffe1eb;
+}
+
+.open-btn {
+  border: 1px solid #ffd6e3;
+  background: transparent;
+  color: white;
+  padding: 14px 35px;
+  border-radius: 40px;
+  font-family: 'Cairo';
+  font-size: 17px;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.open-btn:hover {
+  background: white;
+  color: #7d244d;
+  box-shadow: 0 0 35px #ffacc9;
+  transform: scale(1.06);
+}
+
+.main {
+  min-height: 100vh;
+  padding: 70px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+  radial-gradient(circle at 10% 20%,#ffd1df 0,transparent 35%),
+  radial-gradient(circle at 90% 80%,#ffc5dc 0,transparent 35%),
+  #fff5f8;
+}
+
+.letter {
+  width: 100%;
+  max-width: 760px;
+  background: rgba(255,255,255,.85);
+  border: 1px solid white;
+  border-radius: 30px;
+  padding: clamp(22px,5vw,55px);
+  text-align: center;
+  box-shadow: 0 20px 80px #b54d7520;
+  backdrop-filter: blur(15px);
+  opacity: 0;
+  transform: translateY(35px);
+  transition: 1.2s;
+}
+
+.letter.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.small-title {
+  color: #bd5479;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-family: 'Amiri',serif;
+  font-size: clamp(38px,8vw,65px);
+  color: #b93e70;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #b17a8f;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.divider {
+  color: #e68aa9;
+  font-size: 25px;
+  margin: 25px 0;
+}
+
+.poem {
+  font-family: 'Amiri',serif;
+  font-size: clamp(20px,4vw,27px);
+  line-height: 2.25;
+  color: #71334f;
+}
+
+.poem p {
+  margin: 15px 0;
+}
+
+.highlight {
+  color: #d54e83;
+  font-weight: bold;
+}
+
+.apology {
+  background: #fff0f5;
+  border-radius: 20px;
+  padding: 23px;
+  margin-top: 30px;
+  line-height: 2;
+  font-size: 17px;
+  color: #81405d;
+}
+
+.ask {
+  margin-top: 35px;
+}
+
+.ask h3 {
+  font-family: 'Amiri',serif;
+  font-size: 35px;
+  color: #c74779;
+  margin-bottom: 20px;
+}
+
+.yes {
+  background: linear-gradient(135deg,#e85b8e,#ad3568);
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 35px;
+  font-family: 'Cairo';
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px #d74f8338;
+  transition: .3s;
+}
+
+.yes:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #d74f8370;
+}
+
+#answer {
+  display: none;
+  margin-top: 35px;
+  padding: 25px;
+  border-radius: 22px;
+  background: linear-gradient(135deg,#fff0f5,#ffe0eb);
+  animation: enter 1s ease;
+}
+
+#answer h2 {
+  font-size: 39px;
+}
+
+#answer p {
+  font-family: 'Amiri',serif;
+  font-size: 25px;
+  line-height: 2;
+}
+
+.footer {
+  margin-top: 35px;
+  color: #b77a91;
+  font-size: 13px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  z-index: 5;
+  pointer-events: none;
+  animation: float 8s linear forwards;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:500px) {
+  .letter { border-radius: 22px; }
+  .poem { line-height: 2.1; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <div class="intro-content">
+    <div style="font-size:65px">🌹</div>
+    <p>رسالة صغيرة لشخص مو صغير بگلبي</p>
+    <h1>زهراء</h1>
+    <p>عندي حچي هواي أريد أوصلج إياه</p>
+
+    <button class="open-btn" onclick="openLetter()">
+      افتحي الرسالة ❤️
+    </button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="letter" id="letter">
+
+    <div class="small-title">A LETTER FROM MY HEART</div>
+
+    <h2>زهراء ❤️</h2>
+
+    <div class="subtitle">
+      عندي كلام أريد أگولج إياه
+    </div>
+
+    <div class="divider">✦ ❀ ✦</div>
+
+    <div class="poem">
+
+      <p>
+        انتي مثل الورد لا مر طيفج على بالي<br>
+        تضحك دنيتي وتنسيني كل انشغالي
+      </p>
+
+      <p>
+        واذا زعلتي مني يضوج گلبي وياج<br>
+        شلون أفرح واني أدري خاطرج مو وياي؟
+      </p>
+
+      <p>
+        مو كل الحچي ينحچي ولا كل الشعور ينقال<br>
+        بس انتي بگلبي غير وكلشي بيج ينشال
+      </p>
+
+      <p>
+        أحب ضحكتج وأحب سوالفج وكل تفاصيلج<br>
+        وأحب حتى أبسط الأشياء اللي تذكرني بيج
+      </p>
+
+      <p>
+        وإذا غلطت بحقج تره آسف من الأعماق<br>
+        ما أريد زعلج يطول ولا بيناتنا فراق
+      </p>
+
+      <p class="highlight">
+        مو كلبي اختار غيرج ولا عيني شافت سواج<br>
+        وكل ما أكتب عن حبي يرجع الحچي إلك وحداج
+      </p>
+
+    </div>
+
+    <div class="divider">❀ ❤️ ❀</div>
+
+    <div class="apology">
+
+      والله ما ادري شلون ابدي حچي وياج،
+      بس كل اللي اعرفه اني ما احب اشوفج زعلانه مني،
+      خصوصاً اذا اني السبب.
+
+      يمكن عصبت وحچيت كلام ما جان المفروض احچيه،
+      ويمكن ما فكرت شكد راح يضايقج قبل لا احچي،
+      بس صدگيني مو هذا اللي بگلبي تجاهج.
+
+      ما اريد احچي هواي واصير شاعر عليج 😂
+      بس اريدج تعرفين ان مكانتج عندي مو قليلة،
+      وان زعلج يهمني.
+
+      سامحيني على الكلام اللي ضايقج،
+      وخلينا ننسى هالزعل ونرجع مثل قبل وأحلى.
+
+      <br><br>
+      أحبج، واحب كل تفصيلة حلوة بيج ❤️
+
+    </div>
+
+    <div class="ask">
+      <h3>بقى سؤال واحد 🥺</h3>
+
+      <button class="yes" onclick="forgive()">
+        تسامحيني؟ ❤️
+      </button>
+    </div>
+
+    <div id="answer">
+      <h2>فديت هالقلب ❤️</h2>
+
+      <p>
+        تدريـن شكد حلوة هاللحظة؟<br>
+        مو لأن انتهى الزعل وبس،<br>
+        لأن رجعت الابتسامة للمكان اللي أحبه.<br><br>
+
+        انتي من الناس اللي وجودهم يفرق وياي،
+        وضحكتج من الأشياء اللي أتمنى ما تغيب،
+        وأتمنى أبقى أشوفج مبسوطة دوم.<br><br>
+
+        وإذا عندي أمنية،
+        فهي إن الأيام الجاية تكون أحلى من اللي راحت،
+        ونفهم بعض أكثر ونضحك أكثر،
+        وما نخلي أي زعل يبعدنا عن بعض.<br><br>
+
+        أحبج هواي، لا تنسين هالشي 🌹
+      </p>
+
+      <div style="font-size:45px;margin-top:15px">
+        💗🌹💗
+      </div>
+    </div>
+
+    <div class="footer">
+      من گلبي إلك ❤️
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+function openLetter() {
+  const intro = document.getElementById('intro');
+
+  intro.style.opacity = '0';
+
+  setTimeout(() => {
+    intro.style.display = 'none';
+    document.getElementById('letter').classList.add('show');
+  }, 1100);
+}
+
+function forgive() {
+  document.getElementById('answer').style.display = 'block';
+
+  document.querySelector('.yes').innerText =
+    'أحبج ❤️';
+
+  document.getElementById('answer').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+
+  for(let i=0;i<35;i++) {
+    setTimeout(createHeart,i*100);
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement('div');
+
+  heart.className = 'heart';
+
+  heart.innerHTML = ['❤️','💗','🌹','💕','💖'][
+    Math.floor(Math.random()*5)
+  ];
+
+  heart.style.left = Math.random()*100+'vw';
+  heart.style.fontSize = (18+Math.random()*25)+'px';
+  heart.style.animationDuration = (5+Math.random()*5)+'s';
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),10000);
+}
+
+setInterval(createHeart,900);
+
+</script>
+
+</body>
+</html>
